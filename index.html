@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💫 Для самой особенной</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* Неоновые эффекты */
+.neon-text{color:#ff0066;text-shadow:0 0 10px #ff0066,0 0 20px #ff0066,0 0 30px #ff0066}
+.neon-border{border:2px solid #ff0066;box-shadow:0 0 10px #ff0066,inset 0 0 10px #ff0066}
+
+/* Навигация */
+nav{background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);padding:20px;position:fixed;top:0;width:100%;z-index:1000;border-bottom:1px solid rgba(255,0,102,0.3)}
+.nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:40px}
+.nav-btn{background:none;border:none;color:#888;font-size:20px;cursor:pointer;padding:10px 20px;position:relative;transition:all 0.3s;text-transform:uppercase;letter-spacing:2px}
+.nav-btn:hover{color:#fff}
+.nav-btn.active{color:#ff0066}
+.nav-btn.active::after{content:'';position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:#ff0066;box-shadow:0 0 10px #ff0066}
+
+/* Основной контент */
+main{padding-top:100px;max-width:1200px;margin:0 auto;padding:100px 20px 20px}
+.tab-content{display:none;min-height:70vh}
+.tab-content.active{display:block}
+
+/* Вкладка "Тебе сюда" */
+.for-you-content{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:40px 20px}
+
+/* Анимация появления текста */
+.message-container{position:relative;max-width:800px;width:100%;opacity:0;transform:translateY(50px)}
+.message-container.show{animation:messageAppear 1.5s ease forwards}
+
+@keyframes messageAppear{
+    0%{opacity:0;transform:translateY(50px) scale(0.9)}
+    70%{opacity:1;transform:translateY(-10px) scale(1.02)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.message{background:linear-gradient(145deg,rgba(20,20,20,0.95),rgba(10,10,10,0.95));border-radius:20px;padding:50px;position:relative;overflow:hidden;border:1px solid rgba(255,0,102,0.3);box-shadow:0 0 30px rgba(255,0,102,0.1)}
+.message::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#ff0066,transparent)}
+.message::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#ff0066,transparent)}
+
+/* Текст сообщения */
+.message-text{font-size:22px;line-height:1.8;color:#f0f0f0;text-align:center;position:relative;z-index:2}
+.message-text p{margin-bottom:30px;position:relative;padding:0 20px}
+.message-text p::before{content:'✦';position:absolute;left:0;color:#ff0066;font-size:18px}
+.message-text p::after{content:'✦';position:absolute;right:0;color:#ff0066;font-size:18px}
+.message-text p:last-child{color:#ff0066;font-size:26px;font-weight:bold;margin-top:40px;margin-bottom:0}
+.message-text p:last-child::before,.message-text p:last-child::after{display:none}
+
+/* Кнопка открытия */
+.open-btn{background:linear-gradient(45deg,#ff0066,#ff3399);border:none;color:white;padding:20px 50px;font-size:24px;border-radius:50px;cursor:pointer;margin:50px 0;transition:all 0.3s;text-transform:uppercase;letter-spacing:3px;position:relative;overflow:hidden;box-shadow:0 0 20px rgba(255,0,102,0.5)}
+.open-btn:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(255,0,102,0.7)}
+.open-btn:active{transform:translateY(0)}
+.open-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:0.5s}
+.open-btn:hover::before{left:100%}
+
+/* Эффект частиц */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.particle{position:absolute;width:3px;height:3px;background:#ff0066;border-radius:50%;box-shadow:0 0 10px #ff0066;animation:float linear infinite}
+
+@keyframes float{
+    0%{transform:translateY(100vh) translateX(0) rotate(0deg);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(-100px) translateX(100px) rotate(360deg);opacity:0}
+}
+
+/* Неоновый свет */
+.neon-light{position:absolute;width:300px;height:300px;background:radial-gradient(circle,#ff0066 0%,transparent 70%);opacity:0.1;filter:blur(50px);z-index:-1;animation:pulse 4s ease-in-out infinite}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);opacity:0.1}
+    50%{transform:scale(1.2);opacity:0.15}
+}
+
+/* Анимация печати текста */
+.typewriter p{overflow:hidden;border-right:2px solid #ff0066;white-space:normal;margin:0 auto;animation:typing 3.5s steps(40,end),blink-caret 0.75s step-end infinite}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink-caret{from,to{border-color:transparent}50%{border-color:#ff0066}}
+
+/* Декоративные элементы */
+.decorative-corner{position:absolute;width:50px;height:50px}
+.decorative-corner.tl{top:20px;left:20px;border-top:2px solid #ff0066;border-left:2px solid #ff0066}
+.decorative-corner.tr{top:20px;right:20px;border-top:2px solid #ff0066;border-right:2px solid #ff0066}
+.decorative-corner.bl{bottom:20px;left:20px;border-bottom:2px solid #ff0066;border-left:2px solid #ff0066}
+.decorative-corner.br{bottom:20px;right:20px;border-bottom:2px solid #ff0066;border-right:2px solid #ff0066}
+
+/* Заглушки для других вкладок */
+.tab-placeholder{text-align:center;padding:100px 20px;color:#666;font-size:24px}
+
+/* Мобильная адаптация */
+@media(max-width:768px){
+.nav-container{gap:20px}
+.nav-btn{font-size:16px;padding:8px 15px;letter-spacing:1px}
+.message{padding:30px}
+.message-text{font-size:18px}
+.message-text p{margin-bottom:20px}
+.open-btn{padding:15px 30px;font-size:20px}
+.decorative-corner{width:30px;height:30px}
+}
+
+@media(max-width:480px){
+.nav-container{flex-direction:column;gap:10px;align-items:center}
+.nav-btn{width:200px}
+.message{padding:20px}
+.message-text{font-size:16px}
+.message-text p{padding:0 10px}
+.open-btn{padding:12px 25px;font-size:18px;letter-spacing:1px}
+}
+</style>
+</head>
+<body>
+<!-- Частицы -->
+<div class="particles" id="particles"></div>
+
+<!-- Неоновый свет -->
+<div class="neon-light" style="top:10%;left:10%"></div>
+<div class="neon-light" style="bottom:10%;right:10%"></div>
+
+<!-- Навигация -->
+<nav>
+<div class="nav-container">
+<button class="nav-btn" data-tab="home">Главная</button>
+<button class="nav-btn active" data-tab="for-you">Тебе сюда</button>
+<button class="nav-btn" data-tab="memories">Воспоминания</button>
+</div>
+</nav>
+
+<!-- Основной контент -->
+<main>
+<!-- Вкладка "Главная" -->
+<section id="home" class="tab-content">
+<div class="tab-placeholder">
+<h1 class="neon-text">Добро пожаловать</h1>
+<p>Выбери вкладку "Тебе сюда" чтобы увидеть сюрприз</p>
+</div>
+</section>
+
+<!-- Вкладка "Тебе сюда" -->
+<section id="for-you" class="tab-content active">
+<div class="for-you-content">
+<button class="open-btn" id="openMessage">
+<span style="margin-right:10px">❤️</span>Открыть послание
+</button>
+
+<div class="message-container" id="messageContainer">
+<div class="message">
+<div class="decorative-corner tl"></div>
+<div class="decorative-corner tr"></div>
+<div class="message-text">
+<p>Я просто хотел сказать тебе, как сильно я тобой восхищаюсь. Смотрю, как ты справляешься с учёбой, как проходишь трудности и достигаешь все больших и больших успехов</p>
+<p>Ты — невероятная. Умная, целеустремлённая, и у тебя получается то, что многим даже не снится.</p>
+<p>Я бесконечно рад за тебя <3</p>
+</div>
+<div class="decorative-corner bl"></div>
+<div class="decorative-corner br"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Вкладка "Воспоминания" -->
+<section id="memories" class="tab-content">
+<div class="tab-placeholder">
+<h1 class="neon-text">Скоро здесь появятся наши воспоминания</h1>
+<p>❤️</p>
+</div>
+</section>
+</main>
+
+<script>
+// Переключение вкладок
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Убираем активный класс у всех кнопок
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        // Убираем активный класс у всех вкладок
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Добавляем активный класс текущей кнопке
+        btn.classList.add('active');
+        
+        // Показываем соответствующую вкладку
+        const tabId = btn.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+        
+        // Если открывается вкладка "Тебе сюда", сбрасываем состояние
+        if(tabId === 'for-you') {
+            document.getElementById('messageContainer').classList.remove('show');
+        }
+    });
+});
+
+// Открытие сообщения с анимацией
+document.getElementById('openMessage').addEventListener('click', function() {
+    const messageContainer = document.getElementById('messageContainer');
+    const button = this;
+    
+    // Скрываем кнопку с анимацией
+    button.style.transform = 'scale(0)';
+    button.style.opacity = '0';
+    
+    // Через 300ms показываем сообщение
+    setTimeout(() => {
+        button.style.display = 'none';
+        messageContainer.classList.add('show');
+        
+        // Создаем эффект частиц
+        createParticles(100);
+        
+        // Добавляем анимацию печати текста
+        const paragraphs = document.querySelectorAll('.message-text p');
+        paragraphs.forEach((p, index) => {
+            p.style.animation = `typing ${3 + index}s steps(40,end), blink-caret 0.75s step-end infinite`;
+            p.style.animationDelay = `${index * 0.5}s`;
+            p.style.animationFillMode = 'forwards';
+            p.style.width = '0';
+            p.style.display = 'inline-block';
+        });
+    }, 300);
+});
+
+// Создание частиц
+function createParticles(count = 50) {
+    const container = document.getElementById('particles');
+    
+    // Очищаем старые частицы
+    const oldParticles = container.querySelectorAll('.particle');
+    oldParticles.forEach(p => p.remove());
+    
+    // Создаем новые частицы
+    for(let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Случайная позиция
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = Math.random() * 100 + 'vh';
+        
+        // Случайная анимация
+        particle.style.animationDuration = (Math.random() * 5 + 3) + 's';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        
+        // Случайный размер
+        const size = Math.random() * 5 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        // Случайная прозрачность
+        particle.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        container.appendChild(particle);
+        
+        // Удаляем частицу после анимации
+        setTimeout(() => {
+            particle.remove();
+        }, 8000);
+    }
+}
+
+// Создаем фоновые частицы при загрузке
+window.addEventListener('load', () => {
+    createParticles(30);
+    
+    // Добавляем новые частицы каждые 3 секунды
+    setInterval(() => {
+        if(Math.random() > 0.7) {
+            createParticles(5);
+        }
+    }, 3000);
+    
+    // Анимация неонового света
+    const neonLights = document.querySelectorAll('.neon-light');
+    neonLights.forEach((light, index) => {
+        light.style.animationDelay = `${index * 2}s`;
+    });
+});
+
+// Эффект при наведении на кнопки навигации
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+        if(!this.classList.contains('active')) {
+            this.style.color = '#ff3366';
+            this.style.textShadow = '0 0 10px #ff0066';
+        }
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        if(!this.classList.contains('active')) {
+            this.style.color = '';
+            this.style.textShadow = '';
+        }
+    });
+});
+</script>
+</body>
+</html>
